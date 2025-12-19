@@ -1,0 +1,212 @@
+{% extends 'navbar.html' %}
+{% block body %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'home.css' %}">
+
+<style>
+    /* Body / Page Background */
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #141E30, #243B55);
+        color: #fff;
+    }
+
+    /* Hero + Products Wrapper */
+    .hero-products {
+        position: relative;
+        min-height: 100vh;
+        padding: 50px 20px 80px 20px; /* top and bottom padding */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .hero-products h1 {
+        font-size: 50px;
+        margin-bottom: 15px;
+    }
+
+    .hero-products p {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+
+    .hero-products .btn {
+        padding: 12px 25px;
+        background: #f39c12;
+        color: #fff;
+        font-size: 16px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .hero-products .btn:hover {
+        background: #d35400;
+    }
+
+    /* Floating background animation */
+    .circles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+        pointer-events: none;
+
+    }
+
+    .circles li {
+        position: absolute;
+        display: block;
+        list-style: none;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.2);
+        animation: animate 25s linear infinite;
+        bottom: -150px;
+        border-radius: 50%;
+    }
+
+    .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-duration: 22s; }
+    .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-duration: 12s; animation-delay: 2s; }
+    .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-duration: 15s; }
+    .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-duration: 18s; animation-delay: 3s; }
+    .circles li:nth-child(5) { left: 65%; width: 40px; height: 40px; animation-duration: 20s; animation-delay: 5s; }
+    .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-duration: 30s; }
+
+    @keyframes animate {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+    }
+
+    /* Product Grid */
+    .product-grid {
+        margin-top: 50px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        z-index: 1;
+    }
+
+    /* Card Styling */
+    .card {
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px);
+        color: #fff;
+        border: none;
+        transition: transform 0.3s;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .card-img-top {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .card-text {
+        margin-bottom: 5px;
+    }
+
+    .description {
+        min-height: 2em;
+        max-height: 4.5em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .card-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 10px;
+    }
+
+    .btn-outline-secondary {
+        color: #f39c12;
+        border: 1px solid #f39c12;
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #f39c12;
+        color: #141E30;
+        border-color: #f39c12;
+    }
+
+    /* Footer */
+    footer {
+        height: 60px;
+        text-align: center;
+        padding: 15px;
+        background: #333;
+        color: #fff;
+    }
+</style>
+
+<div class="hero-products">
+    <!-- Hero Text -->
+    <h1>Welcome to Zyntra</h1>
+    <p>Your one-stop store for amazing products.</p>
+    <a href="{% url 'ecom_app:register' %}" class="btn">Shop Now</a>
+
+    <!-- Floating Circles -->
+    <ul class="circles">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <!-- Products -->
+    <div class="product-grid">
+        {% if pl %}
+            {% for i in pl %}
+            <div class="card">
+                <img src="{{ i.image.url }}" alt="{{ i.name }}" class="card-img-top">
+                <div class="card-body">
+                    <p class="card-text">{{ i.name }}</p>
+                    <p class="card-text">{{ i.price }}</p>
+                    <p class="card-text description">{{ i.description }}</p>
+                    <div class="card-footer">
+                        <a href="{% url 'ecom_app:register' %}" class="btn-outline-secondary">Add to cart</a>
+                        <a href="{% url 'ecom_app:product_detail' i.id %}" class="btn-outline-secondary">View</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color:#fff;">No products available</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Zyntra. All rights reserved.</p>
+</footer>
+
+{% endblock %}

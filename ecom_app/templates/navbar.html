@@ -1,0 +1,49 @@
+{%load static%}
+<link rel="stylesheet" href="{% static 'css/bmin.css' %}">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Zyntra</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        {% if user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'ecom_app:plist' %}">product_list</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'ecom_app:clist'%}">cart_list</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'ecom_app:logout'%}">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'ecom_app:login'%}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'ecom_app:register'%}">Register</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{% url 'ecom_app:home' %}">Home</a>
+        </li>
+      </ul>
+      {% if user.is_authenticated %}
+      <h3 style="color: azure; font-family: cursive;">Welcome, {{user}} </h3>
+      {%endif%}
+      <form class="d-flex" role="search" method="post" action="{% url 'ecom_app:p_search' %}">
+        {% csrf_token %}
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="srch">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<script src="{%static 'js/bmin.js'%}"></script>
+<script src="{%static 'js/p.js'%}"></script>
+
+{% block body %}
+{%endblock%}

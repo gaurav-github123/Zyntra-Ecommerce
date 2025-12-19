@@ -1,0 +1,70 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Navbar */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px; background: #222; color: #fff;
+}
+.navbar .logo { font-size: 24px; font-weight: bold; }
+.navbar .nav-links { list-style: none; display: flex; gap: 20px; }
+.navbar .nav-links a { text-decoration: none; color: #fff; transition: 0.3s; }
+.navbar .nav-links a:hover, .nav-links .active { color: #ff9800; }
+
+/* Hero Section */
+.about-hero {
+    height: 40vh;
+    background: linear-gradient(135deg, #ff9800, #e67e22);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.about-hero h1 { font-size: 48px; margin-bottom: 10px; }
+.about-hero p { font-size: 20px; }
+
+/* About Content */
+.about-content {
+    display: flex; flex-wrap: wrap; align-items: center;
+    padding: 50px; gap: 40px;
+}
+.about-text { flex: 1; font-size: 18px; line-height: 1.6; }
+.about-text h2 { margin-bottom: 15px; font-size: 28px; }
+.about-img { flex: 1; }
+.about-img img { max-width: 100%; border-radius: 10px; }
+
+/* Mission Section */
+.mission {
+    background: #f9f9f9;
+    text-align: center; padding: 50px 20px;
+}
+.mission h2 { font-size: 28px; margin-bottom: 15px; }
+.mission p { max-width: 700px; margin: 0 auto; font-size: 18px; line-height: 1.6; }
+
+/* Team Section */
+.team { padding: 50px 20px; text-align: center; }
+.team h2 { font-size: 28px; margin-bottom: 30px; }
+.team-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.team-card {
+    background: white; padding: 20px; border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+.team-card:hover { transform: translateY(-5px); }
+.team-card img {
+    width: 100%; border-radius: 50%; margin-bottom: 15px;
+}
+.team-card h3 { margin-bottom: 5px; font-size: 20px; }
+.team-card p { color: gray; }
+
+/* Footer */
+footer {
+    background: #222; color: white; text-align: center; padding: 15px;
+    margin-top: 50px;
+}

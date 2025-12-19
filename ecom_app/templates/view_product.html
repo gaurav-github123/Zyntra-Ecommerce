@@ -1,0 +1,169 @@
+{% extends 'navbar.html' %}
+{% block body %}
+<style>
+  body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+      min-height: 100vh;
+  }
+
+  /* Fix the navbar at the top */
+  nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+  }
+
+  /* Add padding-top so product section is not hidden behind navbar */
+  .page-content {
+      padding-top: 100px; /* Adjust depending on navbar height */
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+  }
+
+  .product-container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      max-width: 1000px;
+      width: 90%;
+  }
+
+  .product-image img {
+      width: 350px;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .product-details {
+      flex: 1;
+  }
+
+  .product-details h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #f39c12;
+  }
+
+  .product-category {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 15px;
+  }
+
+  .product-description {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+  }
+
+  .product-price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #27ae60;
+      margin-bottom: 15px;
+  }
+
+  /* Rating Stars */
+  .rating {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+  }
+
+  .rating span {
+      color: #f1c40f;
+      font-size: 18px;
+      margin-right: 3px;
+  }
+
+  .reviews-count {
+      color: #ccc;
+      font-size: 14px;
+      margin-left: 10px;
+  }
+
+  /* Quantity Selector */
+  .quantity {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+  }
+
+  .quantity input {
+      width: 60px;
+      padding: 6px;
+      margin-left: 10px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+  }
+
+  /* Add to Cart Button */
+  .btn-buy {
+      background: #f39c12;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+  }
+
+  .btn-buy:hover {
+      background: #d35400;
+      transform: scale(1.05);
+  }
+</style>
+
+<div class="page-content">
+  <div class="product-container">
+      <div class="product-image">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      </div>
+      <div class="product-details">
+          <h2>{{ product.name }}</h2>
+          <div class="product-category">Category: {{ product.category.name }}</div>
+
+          <!-- Rating -->
+          <div class="rating">
+              {% for i in "12345" %}
+                  {% if forloop.counter <= product.rating %}
+                      <span>★</span>
+                  {% else %}
+                      <span style="color:#555;">★</span>
+                  {% endif %}
+              {% endfor %}
+              <div class="reviews-count">({{ product.review_count }} reviews)</div>
+          </div>
+
+          <div class="product-description">{{ product.description }}</div>
+          <div class="product-price">₹{{ product.price }}</div>
+
+          <form method="post" action="{% url 'ecom_app:add' product.id %}">
+              {% csrf_token %}
+              <div class="quantity">
+                  <label for="quantity">Qty:</label>
+                  <input type="number" id="quantity" name="quantity" value="1" min="1">
+              </div>
+              <button type="submit" class="btn-buy">🛒 Add to Cart</button>
+          </form>
+      </div>
+  </div>
+</div>
+{% endblock %}

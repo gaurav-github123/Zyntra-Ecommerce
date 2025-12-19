@@ -1,0 +1,155 @@
+{% extends 'navbar.html' %}
+{% block body %}
+{% load static %}
+<style>
+/* General Layout */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* ✅ added */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    color: #fff;
+    overflow: hidden; /* ✅ removes all scrollbars */
+}
+
+/* Navbar (same as plist) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background: #f39c12;
+    color: #141E30;
+    border-radius: 8px;
+}
+
+/* Bubble animation */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    animation: rise 20s infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.5; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* Register Page Layout */
+.register-container {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;  /* ✅ Centers vertically */
+    align-items: center;      /* ✅ Centers horizontally */
+    text-align: center;
+}
+
+/* Form box (just centered visually) */
+.register-container > div {
+    /* z-index: 2;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 40px 50px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4); */
+    margin-top: -100px;
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    color: #fff;
+}
+
+.table td {
+    padding: 10px;
+    text-align: left;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    background: #f39c12;
+    color: #141E30;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background: #fff;
+    color: #141E30;
+}
+</style>
+
+<!-- Bubble Background -->
+<div class="register-container">
+    <div class="bubble" style="width:40px; height:40px; left:10%; animation-duration:18s;"></div>
+    <div class="bubble" style="width:25px; height:25px; left:20%; animation-duration:22s;"></div>
+    <div class="bubble" style="width:50px; height:50px; left:35%; animation-duration:20s;"></div>
+    <div class="bubble" style="width:30px; height:30px; left:50%; animation-duration:25s;"></div>
+    <div class="bubble" style="width:45px; height:45px; left:65%; animation-duration:19s;"></div>
+    <div class="bubble" style="width:35px; height:35px; left:80%; animation-duration:23s;"></div>
+
+    <!-- Register Box -->
+    <div>
+        <h1>Register</h1>
+        <form action="" method="post">
+            {% csrf_token %}
+            <table class="table">
+                {{ form.as_table }}
+                <tr>
+                    <td><input type="submit" value="Submit"></td>
+                    <td><input type="reset" value="Reset"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+{% endblock %}

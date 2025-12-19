@@ -1,0 +1,240 @@
+{% extends 'navbar.html' %}
+{% load static %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Checkout Form</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <style>
+        /* Bubble Background */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #141E30, #243B55);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Bubble animation */
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .bubbles span {
+            position: absolute;
+            bottom: -150px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: rise 20s infinite ease-in;
+        }
+        .bubbles span:nth-child(1){ left: 10%; animation-duration: 12s; }
+        .bubbles span:nth-child(2){ left: 25%; animation-duration: 15s; width: 60px; height: 60px; }
+        .bubbles span:nth-child(3){ left: 40%; animation-duration: 10s; }
+        .bubbles span:nth-child(4){ left: 55%; animation-duration: 18s; width: 70px; height: 70px; }
+        .bubbles span:nth-child(5){ left: 70%; animation-duration: 14s; }
+        .bubbles span:nth-child(6){ left: 85%; animation-duration: 16s; width: 50px; height: 50px; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+        }
+
+        /* Checkout card */
+        .checkout-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px auto;
+            color: white;
+            box-shadow: 0px 5px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Inputs & Dropdowns */
+        .form-control, .form-check-input, select {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+        }
+        .form-control:focus, select:focus {
+            background: rgba(255,255,255,0.25);
+            box-shadow: none;
+            color: white;
+        }
+        select.form-control option {
+            background: #243B55;
+            color: white;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #f39c12;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #d68910;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Bubble Background -->
+    <div class="bubbles">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="container">
+        <form method="post" id="razorpay-form" action="{% url 'ecom_app:create_order' %}" novalidate>
+            {% csrf_token %}
+            <div class="col-md-8 checkout-box">
+                <h3 class="text-center mb-4">Billing Address</h3>
+
+                <div class="form-row">
+                    <div class="col-md-6 form-group">
+                        <label for="firstname">First Name</label>
+                        <input type="text" class="form-control" id="firstname" placeholder="First Name"
+                            required pattern="[A-Za-z]+" title="Please enter a valid first name (letters only)." name="name">
+                    </div>
+                    <div class="col-md-6 form-group">
+                        <label for="lastname">Last Name</label>
+                        <input type="text" class="form-control" id="lastname" placeholder="Last Name"
+                            required pattern="[A-Za-z]+" title="Please enter a valid last name (letters only)." name="lname">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">@</span>
+                        </div>
+                        <input type="text" class="form-control" id="username" placeholder="Username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" class="form-control" id="address" placeholder="1234 Main Street" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address2">Address 2 <span class="text-muted">(Optional)</span></label>
+                    <input type="text" class="form-control" id="address2" placeholder="Flat No">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 form-group">
+                        <label for="country">Country</label>
+                        <select class="form-control" id="country" required>
+                            <option value="">Choose..</option>
+                            <option value="India">India</option>
+                            <option value="United Kingdom">United Kingdom</option>
+                            <option value="Australia">Australia</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 form-group">
+                        <label for="city">City</label>
+                        <select class="form-control" id="city" required>
+                            <option value="">Choose..</option>
+                            <option value="Thane">Thane</option>
+                            <option value="Bhiwandi">Bhiwandi</option>
+                            <option value="Badlapur">Badlapur</option>
+                            <option value="Nagpur">Nagpur</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 form-group">
+                        <label for="postcode">Postcode</label>
+                        <input type="text" class="form-control" id="postcode" placeholder="Postcode" pattern="\d{6}" required>
+                    </div>
+                </div>
+
+                <hr style="border-color: rgba(255,255,255,0.2);">
+
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="shipping-address" value="true">
+                    <label for="shipping-address" class="form-check-label">Shipping address same as billing</label>
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="same-address" value="true">
+                    <label for="same-address" class="form-check-label">Save this information</label>
+                </div>
+
+                <hr style="border-color: rgba(255,255,255,0.2);">
+
+                <button class="btn btn-primary btn-lg btn-block" type="submit">Proceed to Payment</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        document.getElementById('razorpay-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (this.checkValidity() === false) {
+                e.stopPropagation();
+            } else {
+                fetch('{% url "ecom_app:create_order" %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}',
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    var options = {
+                        key: "{{ RAZORPAY_KEY_ID }}",
+                        amount: data.amount,
+                        currency: "INR",
+                        name: "sabse_sasta",
+                        order_id: data.id,
+                        handler: function (response) {
+                            window.location.href = "{% url 'ecom_app:payment_success' %}";
+                        },
+                        prefill: {
+                            name: "Customer Name",
+                            email: "rajeshvtutor@gmail.com",
+                            contact: "7303399629"
+                        },
+                        theme: {
+                            color: "#F37254"
+                        }
+                    };
+                    var razorpay = new Razorpay(options);
+                    razorpay.open();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            }
+            this.classList.add('was-validated');
+        }, false);
+    </script>
+</body>
+</html>
+{% endblock %}

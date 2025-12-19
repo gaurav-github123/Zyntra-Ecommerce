@@ -1,0 +1,129 @@
+{% extends 'navbar.html' %}
+{% block body %}
+<style>
+/* Body & bubble animation */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    background: #f39c12;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-1000px) scale(1.2); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+/* Container */
+.container {
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Card style */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.card h4 {
+    color: #f39c12;
+}
+
+.card p {
+    margin: 5px 0;
+}
+
+/* Button */
+.btn-outline-secondary {
+    color: #f39c12;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-outline-secondary:hover {
+    background: #f39c12;
+    color: #141E30;
+}
+</style>
+
+<div class="container">
+    <h1>Order History</h1>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="card">
+            <h4>Order ID: {{ order.id }}</h4>
+            <p><strong>Date:</strong> {{ order.created_at|date:"d M Y H:i" }}</p>
+            <p><strong>Total:</strong> ₹{{ order.total_price|floatformat:2 }}</p>
+            
+            <!-- Show Products Dropdown -->
+            <p style="margin-left:0; margin-top:5px; cursor:pointer;" class="show-products">
+                Show Products ▼
+            </p>
+
+            <ul class="dropdown-container" style="display:none; list-style:none; padding-left:0; margin-top:5px;">
+                {% for item in order.items.all %}
+                <li style="display:flex; align-items:center; margin-bottom:10px;">
+                    {% if item.product.image %}
+                    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" width="60" height="60" style="margin-right:10px; object-fit:cover;">
+                    {% endif %}
+                    {{ item.product.name }} (x{{ item.quantity }}) - ₹{{ item.product.price|floatformat:2 }}
+                </li>
+                {% empty %}
+                <li>No products found for this order.</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No orders found.</p>
+    {% endif %}
+</div>
+
+<!-- Bubble Animation -->
+<script>
+const colors = ['#f39c12', '#e74c3c', '#1abc9c', '#9b59b6'];
+for (let i = 0; i < 30; i++) {
+    const bubble = document.createElement('div');
+    bubble.classList.add('bubble');
+    const size = Math.random() * 30 + 10;
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.left = Math.random() * window.innerWidth + 'px';
+    bubble.style.animationDuration = (5 + Math.random() * 10) + 's';
+    bubble.style.background = colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(bubble);
+}
+
+// Dropdown toggle functionality
+const dropdowns = document.querySelectorAll('.show-products');
+dropdowns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const container = btn.nextElementSibling;
+        container.style.display = container.style.display === 'block' ? 'none' : 'block';
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,31 @@
+/* 🌗 Dark/Light Mode Theme Variables */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --navbar-bg: #f8f9fa;
+  --navbar-text: #000000;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --navbar-bg: #212529;
+  --navbar-text: #ffffff;
+}
+
+/* Apply the theme colors */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+/* Navbar theme colors */
+.navbar {
+  background-color: var(--navbar-bg) !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: var(--navbar-text) !important;
+}

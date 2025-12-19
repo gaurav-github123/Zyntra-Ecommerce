@@ -1,0 +1,175 @@
+{% extends 'navbar.html' %}
+{% block body %}
+<style>
+  /* Bubble Background Animation */
+  .page-background {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #141E30, #243B55);
+      overflow-x: hidden;
+      color: #fff;
+      padding-top: 20px; /* keeps space under navbar */
+  }
+
+  .bubbles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+  }
+
+  .bubbles span {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+  }
+
+  .bubbles span:nth-child(1) { left: 10%; width: 60px; height: 60px; animation-duration: 25s; }
+  .bubbles span:nth-child(2) { left: 20%; width: 40px; height: 40px; animation-duration: 20s; animation-delay: 5s; }
+  .bubbles span:nth-child(3) { left: 35%; width: 80px; height: 80px; animation-duration: 30s; animation-delay: 2s; }
+  .bubbles span:nth-child(4) { left: 50%; width: 30px; height: 30px; animation-duration: 18s; animation-delay: 7s; }
+  .bubbles span:nth-child(5) { left: 65%; width: 50px; height: 50px; animation-duration: 22s; animation-delay: 3s; }
+  .bubbles span:nth-child(6) { left: 80%; width: 25px; height: 25px; animation-duration: 15s; animation-delay: 1s; }
+  .bubbles span:nth-child(7) { left: 90%; width: 70px; height: 70px; animation-duration: 28s; animation-delay: 4s; }
+
+  @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Glassmorphism Table */
+  .table {
+      width: 90%;
+      margin: 40px auto;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      border-collapse: collapse;
+  }
+
+  .table th, .table td {
+      padding: 15px;
+      text-align: center;
+      vertical-align: middle;
+  }
+
+  .table th {
+      background: rgba(243, 156, 18, 0.8);
+      color: #141E30;
+      font-weight: bold;
+  }
+
+  .table tr:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.01);
+      transition: 0.3s ease-in-out;
+  }
+
+  input[type="number"] {
+      width: 70px;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid #f39c12;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-align: center;
+  }
+
+  input[type="number"]:focus {
+      outline: none;
+      border: 1px solid #fff;
+  }
+
+  a, .btn {
+      text-decoration: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      background: transparent;
+      /* border: 1px solid #f39c12; */
+      color: #f39c12;
+      transition: all 0.3s ease;
+  }
+
+  a:hover, .btn:hover {
+      background: #f39c12;
+      color: #141E30;
+  }
+
+  .total-bill {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #f39c12;
+      margin-top: 20px;
+      text-align: center;
+  }
+</style>
+
+<div class="page-background">
+  <!-- Bubble Background -->
+  <div class="bubbles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <form action="{% url 'ecom_app:create_order'%}" method="post">
+      {% csrf_token %}    
+      <table class="table">
+          <tr>
+              <th>Id</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Username</th>
+              <th>Subtotal</th>
+              <th>Actions</th>
+          </tr>
+          {% for cart_dict in cl %}
+          <tr>
+              <td>{{ cart_dict.item.id }}</td>
+              <td>{{ cart_dict.item.product.name }}</td>
+              <td>₹{{ cart_dict.item.product.price|floatformat:2 }}</td>
+              <td>
+                  <input type="number" name="quantity-{{cart_dict.item.id}}" value="{{cart_dict.item.quantity}}" min="1" onchange="updateCartItem({{cart_dict.item.id}},{{cart_dict.item.product.price}})">
+              </td>
+              <td>{{ cart_dict.item.user.username }}</td>
+              <td class="subtotal" id="subtotal-{{cart_dict.item.id}}">₹{{ cart_dict.subtotal|floatformat:2 }}</td>
+              <td><a href="{% url 'ecom_app:delete1' cart_dict.item.id %}">Delete</a></td>
+          </tr>
+          {% endfor %}
+      </table>
+
+      <div class="total-bill">
+          Total Bill: <span id="total-bill">₹{{ total_price|floatformat:2}}</span>
+      </div>
+      <div style="text-align: center; margin-top: 15px;">
+          <a href="place" class="btn">Place-Order</a>
+      </div>
+  </form>
+</div>
+
+<script>
+    function updateCartItem(itemId, price) {
+        const quantityInput = document.querySelector(`input[name="quantity-${itemId}"]`);
+        const quantity = parseInt(quantityInput.value);
+        const subtotal = quantity * price;
+
+        document.getElementById(`subtotal-${itemId}`).textContent = `₹${subtotal.toFixed(2)}`;
+
+        let total = 0;
+        document.querySelectorAll('.subtotal').forEach(function (subtotalElement) {
+            total += parseFloat(subtotalElement.textContent.replace('₹',''));
+        });
+        document.getElementById('total-bill').textContent = `₹${total.toFixed(2)}`;
+    }
+</script>
+{% endblock %}

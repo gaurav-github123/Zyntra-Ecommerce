@@ -1,0 +1,173 @@
+{% extends 'navbar.html' %}
+{% block body %}
+<style>
+  /* Page background with bubble animation */
+  body {
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+  }
+
+  .bubbles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+  }
+
+  .bubbles span {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 40px;
+      background: rgba(243, 156, 18, 0.3);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+  }
+
+  .bubbles span:nth-child(1) { left: 10%; animation-duration: 12s; width: 20px; height: 20px; }
+  .bubbles span:nth-child(2) { left: 20%; animation-duration: 18s; width: 25px; height: 25px; }
+  .bubbles span:nth-child(3) { left: 35%; animation-duration: 10s; width: 30px; height: 30px; }
+  .bubbles span:nth-child(4) { left: 50%; animation-duration: 16s; width: 15px; height: 15px; }
+  .bubbles span:nth-child(5) { left: 65%; animation-duration: 22s; width: 35px; height: 35px; }
+  .bubbles span:nth-child(6) { left: 80%; animation-duration: 14s; width: 40px; height: 40px; }
+  .bubbles span:nth-child(7) { left: 90%; animation-duration: 20s; width: 20px; height: 20px; }
+
+  @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      100% { transform: translateY(-1000px) scale(1.5); opacity: 0; }
+  }
+
+  /* Product Card Styling */
+  .card-img-top {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+  }
+
+  .card {
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      color: #fff;
+      border: none;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+  }
+
+  .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  .card-body {
+      display: flex;
+      flex-direction: column;
+      padding: 15px;
+  }
+
+  .card-text {
+      margin-bottom: 5px;
+  }
+
+  .description {
+      min-height: 2em;
+      max-height: 4.5em; /* limit long descriptions */
+      overflow: hidden;
+      text-overflow: ellipsis;
+  }
+
+  .card-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+
+  .btn-outline-secondary {
+      color: #f39c12;
+      border-color: #f39c12;
+  }
+
+  .btn-outline-secondary:hover {
+      background: #f39c12;
+      color: #141E30;
+      border-color: #f39c12;
+  }
+
+  .list-group-item {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      margin-bottom: 5px;
+  }
+
+  .list-group-item.active {
+      background: #f39c12;
+      color: #141E30;
+      border: none;
+  }
+</style>
+
+<!-- Bubble Animation -->
+<div class="bubbles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="container-fluid mt-3">
+  <div class="row">
+    <!-- Filter -->
+    <div class="col-lg-2">
+      <div class="list-group">
+        {% for i in duplicate_cat %}
+        <a href="{% url 'ecom_app:cato' i.id %}" class="list-group-item list-group-item-action active">{{ i }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <div class="col-lg-10">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3"> <!-- 4 cards per row -->
+        {% if pl %}
+        {% for i in pl %}
+        <div class="col">
+          <div class="card shadow-sm">
+            <img src="{{ i.image }}" alt="{{ i.name }}" class="card-img-top">
+            <div class="card-body">
+              <p class="card-text">{{ i.name }}</p>
+              <p class="card-text">{{ i.price }}</p>
+              <p class="card-text description">{{ i.description }}</p>
+              <div class="card-footer">
+                <div class="btn-group">
+                  <a href="{% url 'ecom_app:add' i.id %}" class="btn btn-sm btn-outline-secondary">Add to cart</a>
+                  <a href="{% url 'ecom_app:product_detail' i.id %}" class="btn btn-sm btn-outline-secondary">View</a>
+                </div>
+                <small class="text-muted">9 mins</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col">
+          <p style="color:#fff;">No product found for your search</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

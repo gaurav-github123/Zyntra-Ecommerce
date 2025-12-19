@@ -1,0 +1,16 @@
+{% extends "navbar.html" %}
+{% block body %}
+
+<h2>Email Validation Form</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}   <!-- Auto generates input + error messages -->
+    <button type="submit">Submit</button>
+</form>
+
+{% if message %}
+    <p style="color: green;">{{ message }}</p>
+{% endif %}
+
+{% endblock %}

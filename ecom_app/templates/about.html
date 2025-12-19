@@ -1,0 +1,245 @@
+{% extends 'navbar.html' %}
+{% block body %}
+{% load static %}
+<style>
+/* General Body and Animation */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+}
+
+.navbar .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.nav-links li a.active,
+.nav-links li a:hover {
+    background: #f39c12;
+    color: #141E30;
+    border-radius: 8px;
+}
+
+/* Hero Section */
+.about-hero {
+    position: relative;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.about-hero h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #f39c12;
+}
+
+.about-hero p {
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* Bubble animation */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(243, 156, 18, 0.3);
+    animation: rise 20s infinite;
+}
+
+@keyframes rise {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.5; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* About Content */
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    color: #fff;
+}
+
+.about-text {
+    max-width: 500px;
+}
+
+.about-text h2 {
+    color: #f39c12;
+}
+
+.about-img img {
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Mission Section */
+.mission {
+    text-align: center;
+    padding: 50px;
+    color: #fff;
+}
+
+.mission h2 {
+    color: #f39c12;
+}
+
+/* Team Section */
+.team {
+    text-align: center;
+    padding: 50px;
+    color: #fff;
+}
+
+.team h2 {
+    color: #f39c12;
+    margin-bottom: 30px;
+}
+
+.team-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.team-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    flex: 1 1 250px;
+    max-width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.team-card img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+}
+</style>
+
+<!-- Hero Section with Bubbles -->
+<section class="about-hero">
+    <h1>About Us</h1>
+    <p>Get to know the story behind MyShop</p>
+
+    <!-- Bubbles -->
+    <div class="bubble" style="width:40px; height:40px; left:10%; animation-duration:18s;"></div>
+    <div class="bubble" style="width:25px; height:25px; left:20%; animation-duration:22s;"></div>
+    <div class="bubble" style="width:50px; height:50px; left:35%; animation-duration:20s;"></div>
+    <div class="bubble" style="width:30px; height:30px; left:50%; animation-duration:25s;"></div>
+    <div class="bubble" style="width:45px; height:45px; left:65%; animation-duration:19s;"></div>
+    <div class="bubble" style="width:35px; height:35px; left:80%; animation-duration:23s;"></div>
+</section>
+
+<!-- Company Info -->
+<section class="about-content">
+    <div class="about-text">
+        <h2>Who We Are</h2>
+        <p>
+            At <strong>MyShop</strong>, we are passionate about delivering top-quality 
+            products that bring value to your everyday life. Our journey started with 
+            a small team of dreamers who wanted to create an online store that is 
+            simple, trustworthy, and customer-focused.
+        </p>
+    </div>
+    <div class="about-img">
+        <img src="{% static '/images/ecom.jpeg' %}" alt="About MyShop">
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="mission">
+    <h2>Our Mission</h2>
+    <p>
+        Our mission is to connect people with products they love while offering 
+        exceptional service and a seamless shopping experience. We believe shopping 
+        should be fun, easy, and affordable.
+    </p>
+</section>
+
+<!-- Team Section -->
+<section class="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="{% static '/images/IMG_20230208_222046.jpg' %}" alt="Team Member 1">
+            <h3>Jane Doe</h3>
+            <p>Founder & CEO</p>
+        </div>
+        <div class="team-card">
+            <img src="{% static '/images/professional_me.jpg'%}" alt="Team Member 2">
+            <h3>John Smith</h3>
+            <p>Head of Marketing</p>
+        </div>
+        <div class="team-card">
+            <img src="https://via.placeholder.com/250" alt="Team Member 3">
+            <h3>Alice Brown</h3>
+            <p>Lead Developer</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 MyShop. All rights reserved.</p>
+</footer>
+{% endblock %}

@@ -1,13 +1,3 @@
----
-
-```markdown
-# Zyntra E-Commerce
-
-An open-source **E-Commerce Web Application** built with **Django** (Python).  
-This project provides a fully functional online store with user accounts, product listings, cart management, order placement, and an admin dashboard to manage products and orders.
-
----
-
 ## 🛠️ Features
 
 ### 🧑‍💻 General
